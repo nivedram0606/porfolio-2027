@@ -69,8 +69,7 @@
 html.is-booting { overflow: hidden; }
 html.is-booting .hero__copy > *,
 html.is-booting .hero__grid,
-html.is-booting .nav,
-html.is-booting .code { animation-play-state: paused; }
+html.is-booting .nav { animation-play-state: paused; }
 
 @media (max-width: 1100px) {
   .loader { grid-template-columns: 1fr; padding: 0 16px; }

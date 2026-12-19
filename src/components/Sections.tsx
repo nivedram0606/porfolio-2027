@@ -1,7 +1,8 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { beyond, experience, linkedOrganizations, nav, profile, projects, skills, stats } from '../data';
 import { ProjectArt } from './ProjectArt';
-import { Icon, Logo, Portrait, Reveal, SplitHeading, useInView } from './ui';
+import { initSmoke } from '../smoke';
+import { Icon, Logo, Reveal, SplitHeading, useInView } from './ui';
 
 /* ---------------- Nav: floating pill, icon buttons with tooltips ---------------- */
 export function Nav() {
@@ -44,7 +45,7 @@ export function Nav() {
   );
 }
 
-/* ---------------- Hero: greeting, rotating role ticker, code-window visual ---------------- */
+/* ---------------- Hero: greeting, rotating role ticker, cut-out portrait with smoke ---------------- */
 /* Rotates through any number of roles: slides up one line every 2.4s, then snaps back
    invisibly from the duplicated first line so the loop looks seamless. */
 function useTicker(count: number, ms = 2400) {
@@ -69,12 +70,22 @@ function useTicker(count: number, ms = 2400) {
   return { i, animate };
 }
 
-export function Hero() {
+/* Cut-out portrait anchored to the bottom edge, with cursor-driven smoke behind and in front of it.
+   `ready` flips once the boot loader is gone, so the opening plume isn't spent behind it. */
+export function Hero({ ready }: { ready: boolean }) {
+  const heroRef = useRef<HTMLElement>(null);
+  const backRef = useRef<HTMLCanvasElement>(null);
+  const frontRef = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    if (!ready || !heroRef.current || !backRef.current || !frontRef.current) return;
+    return initSmoke(heroRef.current, backRef.current, frontRef.current);
+  }, [ready]);
   const roles = [...profile.roles, profile.roles[0]];
   const { i: roleIndex, animate } = useTicker(profile.roles.length);
   return (
-    <section id="home" className="hero">
+    <section id="home" className="hero" ref={heroRef}>
       <div className="hero__grid" aria-hidden="true" data-scroll-speed="0.45" />
+      <canvas ref={backRef} className="hero__smoke" aria-hidden="true" />
       <div className="hero__copy" data-scroll-speed="-0.25" data-fade-out>
         <h1 className="hero__hi">
           Hi, I'm <strong>{profile.name}</strong>
@@ -99,26 +110,18 @@ export function Hero() {
       </div>
 
       <div className="hero__stage" data-scroll-speed="0.18">
-        <div className="code">
-          <div className="code__bar">
-            <i /><i /><i />
-            <span>nived.tsx</span>
-          </div>
-          <pre className="code__body">
-            <code>
-              <span className="k">const</span> <span className="v">nived</span> = {'{'}{'\n'}
-              {'  '}role: <span className="s">'Software Engineer'</span>,{'\n'}
-              {'  '}now: <span className="s">'Clinch Solutions · Dubai (remote)'</span>,{'\n'}
-              {'  '}base: <span className="s">'{profile.location}'</span>,{'\n'}
-              {'  '}stack: [<span className="s">'React'</span>, <span className="s">'Next.js'</span>, <span className="s">'TypeScript'</span>, <span className="s">'Node'</span>],{'\n'}
-              {'  '}shipped: [<span className="s">'KareFlow'</span>, <span className="s">'AI Photocloud'</span>, <span className="s">'RestoAp'</span>],{'\n'}
-              {'  '}openToWork: <span className="k">true</span>,{'\n'}
-              {'}'};<span className="caret" />
-            </code>
-          </pre>
+        <div className="hero__figure">
+          <img
+            src={profile.heroPhoto}
+            srcSet={`${profile.heroPhotoSmall} 640w, ${profile.heroPhoto} 1120w`}
+            sizes="(max-width: 960px) 112vw, 680px"
+            width={1120}
+            height={1336}
+            alt="Nived Ram in a cap and patterned shirt, hand to chin, looking thoughtfully to the side"
+          />
         </div>
-        <Portrait src={profile.photo} initials={profile.initials} className="hero__portrait" />
       </div>
+      <canvas ref={frontRef} className="hero__smoke hero__smoke--front" aria-hidden="true" />
       <a href="#about" className="hero__scroll" aria-label="Scroll to about">
         <span />
       </a>

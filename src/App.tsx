@@ -25,7 +25,7 @@ export default function App() {
       {booting && <Loader onDone={finishBoot} />}
       <Nav />
       <main>
-        <Hero />
+        <Hero ready={!booting} />
         <About />
         <Projects />
         <Journey />

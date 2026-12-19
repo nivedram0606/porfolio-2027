@@ -10,8 +10,11 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/nived-ram-online/',
   github: 'https://github.com/nivedram0606',
   resume: '/Nived_Ram_Resume.pdf',
-  // Drop a portrait at public/me.jpg and it will show in the hero + connect sections.
+  // Used by the schema, sitemap and touch icon.
   photo: '/me.jpg',
+  // Background-free portrait in the hero (transparent WebP, two sizes).
+  heroPhoto: '/nived-portrait.webp',
+  heroPhotoSmall: '/nived-portrait-640.webp',
   // Shown in the Start a Conversation section (3D flip portrait).
   contactPhoto: '/nived-contact.jpg',
   roles: [
