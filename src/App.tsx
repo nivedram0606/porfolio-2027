@@ -16,7 +16,14 @@ export default function App() {
   }, [booting]);
 
   // Smooth scroll + parallax + section entry start once the loader is gone.
-  useEffect(() => (booting ? undefined : initMotion()), [booting]);
+  useEffect(() => {
+    if (booting) return;
+    const stop = initMotion();
+    // Links from case studies (/#projects) land on their section once the loader is done.
+    const target = /^#[\w-]+$/.test(window.location.hash) && document.querySelector(window.location.hash);
+    if (target) target.scrollIntoView({ behavior: 'instant' });
+    return stop;
+  }, [booting]);
 
   const finishBoot = useCallback(() => setBooting(false), []);
 

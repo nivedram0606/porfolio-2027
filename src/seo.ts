@@ -7,6 +7,7 @@
  *  - llmsTxt():    /llms.txt, a plain-text profile for AI assistants (llmstxt.org)
  *  - sitemap():    /sitemap.xml
  */
+import type { CaseStudy } from './work';
 import { aiAgents, beyond, experience, faqs, linkedOrganizations, profile, projects, serviceAreas, services, skills, stats } from './data';
 
 export const site = {
@@ -60,6 +61,7 @@ const agentEntities = aiAgents.map((a) => ({
 const agentNames = aiAgents.map((a) => `${a.name} (${a.maker})`).join(', ');
 const current = experience.find((e) => e.current);
 
+const workUrl = (slug: string) => `${site.url}/work/${slug}`;
 const PERSON_ID = `${site.url}/#person`;
 const orgId = (url: string) => `${new URL(url).origin}/#organization`;
 /** Employers and clients with a website become first-class Organization entities (linked, crawlable). */
@@ -156,6 +158,7 @@ export function jsonLd() {
       item: {
         '@type': 'CreativeWork',
         name: p.title,
+        ...(p.slug ? { url: workUrl(p.slug) } : {}),
         description: p.description,
         genre: 'Web application',
         keywords: [...p.tags, ...(p.modules ?? [])].join(', '),
@@ -262,7 +265,7 @@ export function prerender() {
       <section id="projects"><h2>Projects</h2>
         ${projects
           .map(
-            (p) => `<article><h3>${esc(p.title)}</h3><p><em>${
+            (p) => `<article><h3>${p.slug ? `<a href="/work/${p.slug}">${esc(p.title)}</a>` : esc(p.title)}</h3><p><em>${
               p.client?.url ? esc(p.context).replace(esc(p.client.name), `<a href="${p.client.url}">${esc(p.client.name)}</a>`) : esc(p.context)
             }</em></p><p>${esc(p.description)}</p>${
               p.modules ? `<ul>${p.modules.map(li).join('')}</ul>` : ''
@@ -335,7 +338,7 @@ ${[...experience]
 ${projects
   .map((p) => {
     const note = `${p.context}. ${p.description}${p.modules ? ` Modules: ${p.modules.join(', ')}.` : ''}`;
-    return link(p.title, p.client?.url ?? `${site.url}/#projects`, note);
+    return link(p.title, p.slug ? workUrl(p.slug) : p.client?.url ?? `${site.url}/#projects`, note);
   })
   .join('\n')}
 
@@ -366,7 +369,7 @@ ${link('Open Graph image', abs(site.ogImage))}
 `;
 }
 
-export function sitemap() {
+export function sitemap(studies: CaseStudy[]) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
@@ -377,6 +380,60 @@ export function sitemap() {
     <image:image><image:loc>${abs(site.ogImage)}</image:loc></image:image>
     <image:image><image:loc>${abs(profile.photo)}</image:loc></image:image>
   </url>
+${studies
+  .map((c) => `  <url>
+    <loc>${workUrl(c.slug)}</loc>
+    <lastmod>${c.updated}</lastmod>
+  </url>`)
+  .join('\n')}
 </urlset>
 `;
+}
+
+/** <head> for a case study: own title, canonical, share tags and Article + breadcrumb schema. */
+export function workHead(c: CaseStudy) {
+  const url = workUrl(c.slug);
+  const project = projects.find((p) => p.slug === c.slug)!;
+  const graph = [
+    {
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      headline: c.heading,
+      description: c.description,
+      url,
+      mainEntityOfPage: url,
+      image: abs(site.ogImage),
+      datePublished: `${c.published}T00:00:00+05:30`,
+      dateModified: `${c.updated}T00:00:00+05:30`,
+      inLanguage: 'en',
+      author: { '@type': 'Person', '@id': PERSON_ID, name: profile.name, url: `${site.url}/` },
+      publisher: { '@type': 'Person', '@id': PERSON_ID, name: profile.name, url: `${site.url}/` },
+      about: c.keywords,
+      ...(project.client ? { mentions: { '@type': 'Organization', name: project.client.name, url: project.client.url } } : {}),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+        { '@type': 'ListItem', position: 2, name: project.title, item: url },
+      ],
+    },
+  ];
+  return [
+    `<title>${esc(c.title)}</title>`,
+    `<meta name="description" content="${esc(c.description)}" />`,
+    `<meta name="author" content="${esc(site.name)}" />`,
+    `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />`,
+    `<link rel="canonical" href="${url}" />`,
+    `<meta property="og:type" content="article" />`,
+    `<meta property="og:site_name" content="${esc(site.name)}" />`,
+    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:title" content="${esc(c.title)}" />`,
+    `<meta property="og:description" content="${esc(c.description)}" />`,
+    `<meta property="og:image" content="${abs(site.ogImage)}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta name="twitter:card" content="${site.twitterCard}" />`,
+    `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`,
+  ].join('\n    ');
 }

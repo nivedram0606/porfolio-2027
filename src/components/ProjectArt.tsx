@@ -19,17 +19,17 @@ export function ProjectArt({ kind, hue }: { kind: Kind; hue: string }) {
             <div className="erp__invoice">
               <div className="erp__head"><b>INV-2041</b><em>Tax invoice</em></div>
               {[
-                ['Product A', '2 box', '₹ 4,800'],
-                ['Product B', '12 pcs', '₹ 1,320'],
-                ['Product C', '1 set', '₹ 9,500'],
+                ['Product A', '2 rolls', 'OMR 48.000'],
+                ['Product B', '12 pcs', 'OMR 13.200'],
+                ['Product C', '5 boxes', 'OMR 95.000'],
               ].map(([n, q, v]) => (
                 <div key={n} className="erp__row"><span>{n}</span><span>{q}</span><span>{v}</span></div>
               ))}
-              <div className="erp__row erp__row--tax"><span>Tax 18%</span><span /><span>₹ 2,812</span></div>
-              <div className="erp__total"><span>Total</span><b>₹ 18,432</b></div>
+              <div className="erp__row erp__row--tax"><span>VAT 5%</span><span /><span>OMR 7.810</span></div>
+              <div className="erp__total"><span>Total</span><b>OMR 164.010</b></div>
             </div>
             <div className="erp__side">
-              <div className="erp__kpi"><em>Stock · units</em><b>box · pack · pc</b></div>
+              <div className="erp__kpi"><em>Stock · units</em><b>roll · m · pc</b></div>
               <div className="erp__chart">
                 {[38, 62, 45, 80, 58, 92, 70].map((h, i) => <span key={i} style={{ height: `${h}%` }} />)}
               </div>

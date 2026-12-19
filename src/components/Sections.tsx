@@ -152,6 +152,18 @@ export function About() {
   );
 }
 
+function ProjectLink({ p }: { p: (typeof projects)[number] }) {
+  return p.slug ? (
+    <a className="card__link" href={`/work/${p.slug}`}>
+      Read the {p.title} case study <Icon name="arrow" size={14} />
+    </a>
+  ) : (
+    <a className="card__link" href={`mailto:${profile.email}?subject=${encodeURIComponent(`About ${p.title}`)}`}>
+      Ask about this <Icon name="arrow" size={14} />
+    </a>
+  );
+}
+
 /* ---------------- Projects: grid of cards ---------------- */
 export function Projects() {
   return (
@@ -183,9 +195,7 @@ export function Projects() {
                 <ul className="tags">
                   {p.tags.map((t) => <li key={t}>{t}</li>)}
                 </ul>
-                <a className="card__link" href={`mailto:${profile.email}?subject=${encodeURIComponent(`About ${p.title}`)}`}>
-                  Ask about this <Icon name="arrow" size={14} />
-                </a>
+                <ProjectLink p={p} />
               </div>
             </article>
           </Reveal>
@@ -201,9 +211,7 @@ export function Projects() {
                 <ul className="tags">
                   {p.tags.map((t) => <li key={t}>{t}</li>)}
                 </ul>
-                <a className="card__link" href={`mailto:${profile.email}?subject=${encodeURIComponent(`About ${p.title}`)}`}>
-                  Ask about this <Icon name="arrow" size={14} />
-                </a>
+                <ProjectLink p={p} />
               </div>
             </article>
           </Reveal>

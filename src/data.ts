@@ -54,25 +54,28 @@ export const projects: {
   modules?: string[];
   /** Client/partner; when `url` is set the name links out (do-follow) on the card, footer and schema. */
   client?: { name: string; url?: string };
+  /** Has a case study at /work/<slug> (see src/work.tsx). */
+  slug?: string;
 }[] = [
   {
-    title: 'ERP Suite',
+    title: 'Codenzic ERP',
+    slug: 'erp-suite',
     art: 'erp',
     hue: '#4ade80',
     context: 'Freelance · Codenzic Innovations',
     client: { name: 'Codenzic Innovations', url: 'https://www.codenzic.com/' },
     description:
-      'A complete ERP, built as the sole frontend developer. Everything from billing the customer to closing the books lives in one app: tax-ready invoicing, stock that understands multiple units per product, daily accounting, sales and return flows, warranty registration and claims, and the reports that tie it all together.',
-    tags: ['Sole frontend developer', 'Freelance', 'ERP'],
+      'An ERP for a multi-branch building materials retailer in Oman. As lead front-end developer I built 40+ React screens covering the whole chain, from the purchase order arriving to the cash being counted at closing: VAT invoices, multi-unit stock, batch-wise profit, returns, warranty claims and end-of-day closing.',
+    tags: ['Lead frontend developer', 'React 19', 'TypeScript', 'Tailwind CSS'],
     featured: true,
     modules: [
-      'Tax-ready invoicing',
+      'VAT invoicing',
       'Inventory management',
       'Multi-unit products',
-      'Daily accounting',
+      'Accounting & end-of-day closing',
       'Sales & returns',
       'Warranty & claims',
-      'Reports',
+      'PDF & Excel reports',
     ],
   },
   {
@@ -354,7 +357,7 @@ export const services: { name: string; description: string; proof: string[] }[] 
   {
     name: 'ERP and CRM development',
     description: 'Frontends for business systems: invoicing, inventory, accounting, lead pipelines and school management.',
-    proof: ['ERP Suite', 'Lead Management System', 'Preschool Management CRM'],
+    proof: ['Codenzic ERP', 'Lead Management System', 'Preschool Management CRM'],
   },
   {
     name: 'Insurance web application development',
