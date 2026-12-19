@@ -18,7 +18,8 @@ export const site = {
   /** Meta / OG / Twitter description: must stay 25–160 chars (Bing flags anything longer). */
   metaDescription:
     'Bengaluru frontend engineer with 3+ years building React, Next.js and TypeScript apps for ERP, CRM, insurance, HealthTech and EdTech. Open to new roles.',
-  ogImage: '/og-image.png',
+  // Rename the file whenever the picture changes: WhatsApp, LinkedIn etc. cache it by URL.
+  ogImage: '/share-card.jpg',
   locale: 'en_IN',
   twitterCard: 'summary_large_image',
 };
@@ -216,6 +217,7 @@ export function head() {
     `<meta property="og:title" content="${esc(site.title)}" />`,
     `<meta property="og:description" content="${esc(site.metaDescription)}" />`,
     `<meta property="og:image" content="${img}" />`,
+    `<meta property="og:image:type" content="image/jpeg" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:image:alt" content="Nived Ram, frontend engineer" />`,
