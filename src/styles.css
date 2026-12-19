@@ -12,8 +12,8 @@
   --accent-2: #0080ff;
   --violet: #9967ff;
   --radius: 18px;
-  --font-sans: 'Mona Sans', Inter, system-ui, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-sans: 'Mona Sans Variable', 'Mona Sans', Inter, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, monospace;
   --font-script: 'Caveat', cursive;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: dark;
@@ -124,6 +124,7 @@ img { display: block; max-width: 100%; }
 .hero__copy { position: relative; text-align: center; z-index: 3; }
 /* Page-load intro: each hero line rises in sequence. */
 .hero__copy > * { animation: intro 1.1s var(--ease) both; }
+.hero__place { margin-bottom: 14px; font-family: var(--font-mono); font-size: clamp(12px, 1.1vw, 14px); color: var(--dim); }
 .hero__copy > .ticker { animation-delay: 0.15s; }
 .hero__copy > .hero__cta { animation-delay: 0.3s; }
 @keyframes intro { from { opacity: 0; transform: translateY(36px); filter: blur(8px); } }

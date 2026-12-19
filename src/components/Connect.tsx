@@ -189,8 +189,8 @@ function FlipPortrait() {
         onMouseLeave={() => !touch && setRevealed(false)}
         onClick={() => touch && setRevealed((v) => !v)}
         aria-pressed={revealed}
-        aria-label={`Show the AI coding agents that back my work: ${aiAgents.map((a) => a.name).join(', ')}`}
       >
+        <span className="sr-only">Show what backs my work:</span>
         <span className="flip__space">
           {aiAgents.slice(0, collage.length).map((a, i) => (
             <span

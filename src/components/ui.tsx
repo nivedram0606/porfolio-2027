@@ -81,7 +81,7 @@ export function Portrait({ src, initials, className = '' }: { src: string; initi
   return (
     <div className={`portrait ${className}`}>
       {ok ? (
-        <img src={src} alt="Portrait of Nived Ram" onError={() => setOk(false)} />
+        <img src={src} alt="Nived Ram, React developer in Bengaluru, working on a laptop" loading="lazy" decoding="async" onError={() => setOk(false)} />
       ) : (
         <div className="portrait__mono" aria-hidden="true">
           <span>{initials}</span>

@@ -21,7 +21,7 @@ export function Nav() {
 
   return (
     <nav className="nav" aria-label="Primary">
-      <a href="#home" className="nav__brand">
+      <a href="#home" className="nav__brand" aria-label="Nived Ram, home">
         <Logo />
         <span>{profile.name}</span>
       </a>
@@ -87,6 +87,7 @@ export function Hero({ ready }: { ready: boolean }) {
       <div className="hero__grid" aria-hidden="true" data-scroll-speed="0.45" />
       <canvas ref={backRef} className="hero__smoke" aria-hidden="true" />
       <div className="hero__copy" data-scroll-speed="-0.25" data-fade-out>
+        <p className="hero__place">{profile.headline}</p>
         <h1 className="hero__hi">
           Hi, I'm <strong>{profile.name}</strong>
         </h1>
@@ -113,7 +114,7 @@ export function Hero({ ready }: { ready: boolean }) {
         <div className="hero__figure">
           <img
             src={profile.heroPhoto}
-            srcSet={`${profile.heroPhotoSmall} 640w, ${profile.heroPhoto} 1120w`}
+            srcSet={`${profile.heroPhotoSmall} 640w, ${profile.heroPhotoMedium} 860w, ${profile.heroPhoto} 1120w`}
             sizes="(max-width: 960px) 112vw, 680px"
             width={1120}
             height={1336}
@@ -158,7 +159,7 @@ export function Projects() {
       <div className="section__head">
         <SplitHeading text="Projects you need to see" />
         <Reveal delay={250}>
-        <p className="lede">Complex workflows in ERP, HealthTech, AI and GovTech, made fast and usable.</p>
+        <p className="lede">React and Next.js apps for ERP, CRM, insurance, HealthTech and GovTech, made fast and usable.</p>
         <p className="note">
           Most of this is client work under NDA. Curious about the details?{' '}
           <a href={`mailto:${profile.email}?subject=Project%20walkthrough`}>Drop me a line</a> and I'll walk you through it.

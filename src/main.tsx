@@ -1,6 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import '@fontsource-variable/mona-sans';
+import '@fontsource-variable/geist-mono';
+import '@fontsource/caveat/500.css';
 import './styles.css';
 import './connect.css';
 import './loader.css';

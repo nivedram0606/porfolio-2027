@@ -14,9 +14,12 @@ export const profile = {
   photo: '/me.jpg',
   // Background-free portrait in the hero (transparent WebP, two sizes).
   heroPhoto: '/nived-portrait.webp',
+  heroPhotoMedium: '/nived-portrait-860.webp',
   heroPhotoSmall: '/nived-portrait-640.webp',
+  // Says what and where in plain words on the first screen (both spellings, because people search for either).
+  headline: 'React & Next.js developer in Bengaluru (Bangalore)',
   // Shown in the Start a Conversation section (3D flip portrait).
-  contactPhoto: '/nived-contact.jpg',
+  contactPhoto: '/nived-contact.webp',
   roles: [
     'Frontend engineer · React & Next.js',
     'MERN stack developer',
@@ -282,6 +285,10 @@ export const faqs = [
     a: "All three work. I'm based in Bengaluru and currently work remotely for a Dubai-based company, so I'm used to async collaboration and overlapping time zones.",
   },
   {
+    q: 'Do you take freelance projects?',
+    a: "Yes. I've built an ERP for Codenzic Innovations, a lead management system for Brand Mantra in the UAE and a preschool CRM for Bareeq in Oman, all as a freelance frontend developer. I work remotely from Bengaluru (Bangalore).",
+  },
+  {
     q: "What's your strongest area?",
     a: 'Turning complicated workflows into clean React interfaces: multi-step forms, CRMs, dashboards and real-time task flows. Plus the state management and performance work that keeps them fast as they grow.',
   },
@@ -336,3 +343,23 @@ export const aiAgents: { name: string; maker: string; hue: string; url: string }
   { name: 'Kiro', maker: 'AWS', hue: '#9046ff', url: 'https://kiro.dev/' },
   { name: 'Cursor', maker: 'Anysphere', hue: '#e5e7eb', url: 'https://cursor.com/' },
 ];
+
+/** What can be hired for. Published as schema.org Service entries, in llms.txt and in the crawler copy. */
+export const services: { name: string; description: string; proof: string[] }[] = [
+  {
+    name: 'React and Next.js development',
+    description: 'Responsive web apps and interfaces in React, Next.js and TypeScript, from new builds to extending an existing codebase.',
+    proof: ['KareFlow', 'AI Photocloud', 'Kare Buddy App'],
+  },
+  {
+    name: 'ERP and CRM development',
+    description: 'Frontends for business systems: invoicing, inventory, accounting, lead pipelines and school management.',
+    proof: ['ERP Suite', 'Lead Management System', 'Preschool Management CRM'],
+  },
+  {
+    name: 'Insurance web application development',
+    description: 'Step-by-step insurance and takaful user flows built for speed and clarity.',
+    proof: ['Takaful Insurance Workflow'],
+  },
+];
+export const serviceAreas = ['Bengaluru', 'India', 'United Arab Emirates', 'Oman'];

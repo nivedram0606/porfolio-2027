@@ -7,17 +7,17 @@
  *  - llmsTxt():    /llms.txt, a plain-text profile for AI assistants (llmstxt.org)
  *  - sitemap():    /sitemap.xml
  */
-import { aiAgents, beyond, experience, faqs, linkedOrganizations, profile, projects, skills, stats } from './data';
+import { aiAgents, beyond, experience, faqs, linkedOrganizations, profile, projects, serviceAreas, services, skills, stats } from './data';
 
 export const site = {
   url: 'https://nivedram.online',
   name: 'Nived Ram',
-  title: 'Nived Ram | Frontend Engineer (React, Next.js) in Bengaluru',
+  title: 'Nived Ram | React & Next.js Frontend Developer in Bangalore',
   description:
-    'Nived Ram is a Bengaluru-based frontend engineer with 3+ years building React, Next.js and TypeScript products across ERP, HealthTech, EdTech, InsurTech, AI and GovTech. Open to frontend and full-stack roles.',
+    'Nived Ram is a React and Next.js frontend developer based in Bengaluru (Bangalore), India, with 3+ years building React, Next.js and TypeScript products across ERP, HealthTech, EdTech, InsurTech, AI and GovTech. Open to frontend and full-stack roles.',
   /** Meta / OG / Twitter description: must stay 25–160 chars (Bing flags anything longer). */
   metaDescription:
-    'Bengaluru frontend engineer with 3+ years building React, Next.js and TypeScript apps for ERP, CRM, insurance, HealthTech and EdTech. Open to new roles.',
+    'React and Next.js frontend developer in Bengaluru (Bangalore) with 3+ years in ERP, CRM, insurance and HealthTech apps. Open to roles and freelance work.',
   // Rename the file whenever the picture changes: WhatsApp, LinkedIn etc. cache it by URL.
   ogImage: '/share-card.jpg',
   locale: 'en_IN',
@@ -78,7 +78,7 @@ export function jsonLd() {
     jobTitle: current?.role ?? 'Software Engineer',
     description: site.description,
     address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', addressCountry: 'IN' },
-    homeLocation: { '@type': 'Place', name: 'Bengaluru, India' },
+    homeLocation: { '@type': 'City', name: 'Bengaluru', alternateName: 'Bangalore', sameAs: 'https://www.wikidata.org/wiki/Q1355' },
     nationality: { '@type': 'Country', name: 'India' },
     sameAs,
     // Freelance partners, e.g. Codenzic Innovations (https://www.codenzic.com/)
@@ -97,6 +97,7 @@ export function jsonLd() {
       name: 'Bachelor of Computer Applications (BCA)',
       recognizedBy: { '@type': 'EducationalOrganization', name: 'IBVE - Institute of Basic and Vocational Education' },
     },
+    makesOffer: services.map((_, i) => ({ '@type': 'Offer', itemOffered: { '@id': `${site.url}/#service-${i + 1}` } })),
     hasOccupation: {
       '@type': 'Occupation',
       name: 'Frontend Engineer',
@@ -178,6 +179,17 @@ export function jsonLd() {
     })),
   };
 
+  // Service, not LocalBusiness: there is no public office address to claim.
+  const serviceNodes = services.map((s, i) => ({
+    '@type': 'Service',
+    '@id': `${site.url}/#service-${i + 1}`,
+    name: s.name,
+    serviceType: s.name,
+    description: `${s.description} Examples: ${s.proof.join(', ')}.`,
+    provider: { '@id': PERSON_ID },
+    areaServed: serviceAreas.map((name) => ({ '@type': name === 'Bengaluru' ? 'City' : 'Country', name })),
+  }));
+
   const organizations = linkedOrganizations.map((o) => {
     const parts = [
       o.roles.length ? `employed ${profile.name} as ${o.roles.join(', ')}` : '',
@@ -192,7 +204,7 @@ export function jsonLd() {
     };
   });
 
-  return { '@context': 'https://schema.org', '@graph': [person, website, profilePage, portfolio, faqPage, ...organizations] };
+  return { '@context': 'https://schema.org', '@graph': [person, website, profilePage, portfolio, faqPage, ...serviceNodes, ...organizations] };
 }
 
 export function head() {
@@ -201,7 +213,6 @@ export function head() {
     `<title>${esc(site.title)}</title>`,
     `<meta name="description" content="${esc(site.metaDescription)}" />`,
     `<meta name="author" content="${esc(site.name)}" />`,
-    `<meta name="keywords" content="${esc(['Nived Ram', 'Frontend Engineer', 'React developer Bengaluru', 'Next.js developer', 'ERP frontend', 'CRM developer', 'AI-assisted development', ...aiAgents.map((a) => a.name), ...skills.slice(0, 6)].join(', '))}" />`,
     `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />`,
     `<link rel="canonical" href="${site.url}/" />`,
     `<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable profile" />`,
@@ -220,7 +231,7 @@ export function head() {
     `<meta property="og:image:type" content="image/jpeg" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="Nived Ram, frontend engineer" />`,
+    `<meta property="og:image:alt" content="Nived Ram, React and Next.js frontend developer" />`,
     `<meta property="profile:first_name" content="Nived" />`,
     `<meta property="profile:last_name" content="Ram" />`,
     // Twitter / X
@@ -238,12 +249,16 @@ export function prerender() {
   const li = (s: string) => `<li>${esc(s)}</li>`;
   return `<div class="prerender">
       <header>
-        <h1>${esc(profile.name)}: Frontend Engineer (React, Next.js)</h1>
+        <h1>${esc(profile.name)}: ${esc(profile.headline)}</h1>
         <p>${esc(profile.roles.join(' · '))}</p>
         <p>${esc(profile.intro)} ${esc(profile.introEmphasis)}</p>
         <p>Based in ${esc(profile.location)}. Email: <a href="mailto:${profile.email}">${profile.email}</a> · <a href="${profile.linkedin}">LinkedIn</a> · <a href="${profile.github}">GitHub</a> · <a href="${profile.resume}">Résumé (PDF)</a></p>
         <ul>${stats.map((s) => li(`${s.value} ${s.label}`)).join('')}</ul>
       </header>
+      <section id="services"><h2>Services: React, Next.js, ERP and CRM development</h2>
+        ${services.map((s) => `<article><h3>${esc(s.name)}</h3><p>${esc(s.description)} Examples: ${esc(s.proof.join(', '))}.</p></article>`).join('\n        ')}
+        <p>Available to clients in ${esc(serviceAreas.join(', '))}.</p>
+      </section>
       <section id="projects"><h2>Projects</h2>
         ${projects
           .map(
@@ -297,6 +312,11 @@ ${link('Résumé (PDF)', abs(profile.resume))}
 ${link('LinkedIn', profile.linkedin)}
 ${link('GitHub', profile.github)}
 ${link('Email', mailto, profile.email)}
+
+## Services
+${services.map((s) => `- ${s.name}: ${s.description} Examples: ${s.proof.join(', ')}.`).join('\n')}
+
+Areas served: ${serviceAreas.join(', ')} (remote).
 
 ## Roles
 ${profile.roles.map((r) => `- ${r}`).join('\n')}

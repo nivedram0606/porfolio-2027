@@ -6,9 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "indexnow": "curl -sS -o /dev/null -w 'IndexNow: %{http_code}\\n' 'https://api.indexnow.org/indexnow?url=https://nivedram.online/&key=8eb3915bf404628e6d623cc288ed804c'"
   },
   "dependencies": {
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/mona-sans": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
     "@vercel/analytics": "^1.4.1",
     "lenis": "^1.1.20",
     "react": "^18.3.1",
