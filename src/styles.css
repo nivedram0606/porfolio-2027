@@ -152,6 +152,16 @@ img { display: block; max-width: 100%; }
   .hero__stage { --fig: min(46vw, clamp(320px, calc(90svh - 96px), 680px)); align-self: end; margin-top: 0; width: 100%; }
   .hero .hero__scroll { left: max(52px, calc((100vw - 1240px) / 2 + 12px)); }
 }
+/* Big monitors: portrait, headline and layout grow with the window, limited by its height and by the photo's 1120px. */
+@media (min-width: 1700px) {
+  .hero { --hero-w: max(1240px, min(72vw, 130svh, 2000px)); grid-template-columns: minmax(0, 1fr) var(--fig); padding-left: calc((100vw - var(--hero-w)) / 2); padding-right: calc((100vw - var(--hero-w)) / 2); }
+  .hero, .hero__stage { --fig: min(clamp(320px, calc(90svh - 96px), 1120px), max(680px, min(40vw, 72svh))); }
+  .hero__place { font-size: clamp(14px, 1.2svh, 18px); }
+  .hero__hi { font-size: max(100px, min(5.2vw, 10.2svh, 150px)); }
+  .hero__copy .ticker { font-size: max(31px, min(1.6vw, 3.1svh, 46px)); }
+  .hero__cta .btn { font-size: clamp(15px, 1.3svh, 18px); padding: 0.8em 1.5em; }
+  .hero .hero__scroll { left: calc((100vw - var(--hero-w)) / 2 + 12px); }
+}
 .hero__stage::before {
   content: ''; position: absolute; inset: 20% -10% -20%; z-index: -1;
   background: radial-gradient(ellipse at 30% 60%, rgba(255, 110, 40, 0.28), transparent 55%), radial-gradient(ellipse at 75% 50%, rgba(47, 123, 255, 0.3), transparent 55%);

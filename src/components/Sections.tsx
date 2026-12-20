@@ -115,7 +115,7 @@ export function Hero({ ready }: { ready: boolean }) {
           <img
             src={profile.heroPhoto}
             srcSet={`${profile.heroPhotoSmall} 640w, ${profile.heroPhotoMedium} 860w, ${profile.heroPhoto} 1120w`}
-            sizes="(max-width: 960px) 112vw, 680px"
+            sizes="(max-width: 960px) 112vw, (min-width: 1700px) min(40vw, 72vh, 1120px), 680px"
             width={1120}
             height={1336}
             alt="Nived Ram in a cap and patterned shirt, hand to chin, looking thoughtfully to the side"
