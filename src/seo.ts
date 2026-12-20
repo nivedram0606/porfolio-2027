@@ -40,7 +40,7 @@ function parsePeriod(period: string) {
   return { start: iso(a), end: iso(b) };
 }
 
-const sameAs = [profile.linkedin, profile.github];
+const sameAs = [profile.linkedin, profile.github, profile.instagram];
 const languages = [
   { name: 'Malayalam', alternateName: 'ml' },
   { name: 'English', alternateName: 'en' },
@@ -255,7 +255,7 @@ export function prerender() {
         <h1>${esc(profile.name)}: ${esc(profile.headline)}</h1>
         <p>${esc(profile.roles.join(' · '))}</p>
         <p>${esc(profile.intro)} ${esc(profile.introEmphasis)}</p>
-        <p>Based in ${esc(profile.location)}. Email: <a href="mailto:${profile.email}">${profile.email}</a> · <a href="${profile.linkedin}">LinkedIn</a> · <a href="${profile.github}">GitHub</a> · <a href="${profile.resume}">Résumé (PDF)</a></p>
+        <p>Based in ${esc(profile.location)}. Email: <a href="mailto:${profile.email}">${profile.email}</a> · <a href="${profile.linkedin}">LinkedIn</a> · <a href="${profile.github}" rel="me">GitHub</a> · <a href="${profile.instagram}" rel="me">Instagram</a> · <a href="${profile.resume}">Résumé (PDF)</a></p>
         <ul>${stats.map((s) => li(`${s.value} ${s.label}`)).join('')}</ul>
       </header>
       <section id="services"><h2>Services: React, Next.js, ERP and CRM development</h2>
@@ -314,6 +314,7 @@ ${link('Portfolio', `${site.url}/`, 'projects, experience and contact')}
 ${link('Résumé (PDF)', abs(profile.resume))}
 ${link('LinkedIn', profile.linkedin)}
 ${link('GitHub', profile.github)}
+${link('Instagram', profile.instagram)}
 ${link('Email', mailto, profile.email)}
 
 ## Services

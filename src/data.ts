@@ -9,6 +9,7 @@ export const profile = {
   email: 'nivedchempakam@gmail.com',
   linkedin: 'https://www.linkedin.com/in/nived-ram-online/',
   github: 'https://github.com/nivedram0606',
+  instagram: 'https://www.instagram.com/_nived_ram_/',
   resume: '/Nived_Ram_Resume.pdf',
   // Used by the schema, sitemap and touch icon.
   photo: '/me.jpg',

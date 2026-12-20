@@ -220,7 +220,14 @@ export function workBody(c: CaseStudy) {
           </ul>
         </section>
       </main>
-      <footer className="work__foot">© 2026 Nived Ram. {profile.headline}.</footer>
+      <footer className="work__foot">
+        <span>© 2026 Nived Ram. {profile.headline}.</span>
+        <span className="work__social">
+          <a href={profile.linkedin} rel="me">LinkedIn</a>
+          <a href={profile.github} rel="me">GitHub</a>
+          <a href={profile.instagram} rel="me">Instagram</a>
+        </span>
+      </footer>
     </div>,
   );
 }

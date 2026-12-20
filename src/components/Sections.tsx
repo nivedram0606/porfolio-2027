@@ -379,8 +379,10 @@ export function Footer() {
           </p>
         </div>
         <div className="footer__links">
-          <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+          {/* rel="me" tells search engines these profiles belong to the same person. */}
+          <a href={profile.linkedin} target="_blank" rel="me noopener">LinkedIn</a>
+          <a href={profile.github} target="_blank" rel="me noopener">GitHub</a>
+          <a href={profile.instagram} target="_blank" rel="me noopener">Instagram</a>
           <a href={`mailto:${profile.email}`}>Email</a>
           <a href={profile.resume} target="_blank" rel="noreferrer">Resume</a>
         </div>
